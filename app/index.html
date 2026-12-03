@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Task Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        input, button {
+            padding: 12px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .hidden { display: none; }
+        li { padding: 8px; }
+        #message { color: green; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>TaskFlow</h1>
+
+    <section id="login-section">
+        <h2>Login</h2>
+        <input id="username" placeholder="Username">
+        <input id="password" type="password" placeholder="Password">
+        <button id="login-btn" onclick="login()">Login</button>
+        <p id="login-message"></p>
+    </section>
+
+    <section id="task-section" class="hidden">
+        <h2>Welcome to TaskFlow</h2>
+        <input id="task-name" placeholder="Enter task name">
+        <button id="add-task-btn" onclick="addTask()">Add Task</button>
+        <p id="message"></p>
+        <ul id="task-list"></ul>
+    </section>
+</div>
+
+<script>
+function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (username === "admin" && password === "admin123") {
+        document.getElementById("login-section").classList.add("hidden");
+        document.getElementById("task-section").classList.remove("hidden");
+    } else {
+        document.getElementById("login-message").innerText =
+            "Invalid username or password";
+    }
+}
+
+function addTask() {
+    const task = document.getElementById("task-name").value.trim();
+
+    if (!task) {
+        document.getElementById("message").innerText =
+            "Please enter a task";
+        return;
+    }
+
+    const li = document.createElement("li");
+    li.innerText = task;
+    document.getElementById("task-list").appendChild(li);
+
+    document.getElementById("message").innerText = "Task added successfully";
+    document.getElementById("task-name").value = "";
+}
+</script>
+</body>
+</html>
